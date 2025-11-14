@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Calculateur de prêt hypothécaire</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #76cef7;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(238, 55, 55, 0.1);
+            width: 350px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #e91010;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 16px 0;
+            border: 1px solid #07d2ec;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2d10ce;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #1ef076;
+            cursor: pointer;
+        }
+
+        p {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #f30707;
+        }
+    </style>
+<style type="text/css" id="operaUserStyle"></style></head>
+
+<body>
+    <div class="container">
+        <h1>Calculateur de prêt</h1>
+        <label for="montant">Montant du prêt (FCFA) :</label>
+        <input type="number" id="montant" placeholder="Ex : 100000" min="0" step="0.01">
+
+        <label for="taux">Taux d'intérêt annuel (%) :</label>
+        <input type="number" id="taux" placeholder="Ex : 5" min="0" step="0.01">
+
+        <label for="duree">Durée (années) :</label>
+        <input type="number" id="duree" placeholder="Ex : 20" min="1" step="1">
+
+        <button onclick="calculerPaiement()">Calculer</button>
+
+        <p id="resultat">Paiement mensuel : 10606.55 FCFA</p>
+    </div>
+
+    <script>
+        function calculerPaiement() {
+            const montant = parseFloat(document.getElementById('montant').value);
+            const tauxAnnuel = parseFloat(document.getElementById('taux').value);
+            const duree = parseInt(document.getElementById('duree').value);
+
+            if (isNaN(montant) || montant <= 0) {
+                alert("Veuillez entrer un montant de prêt positif.");
+                return;
+            }
+            if (isNaN(tauxAnnuel) || tauxAnnuel <= 0) {
+                alert("Veuillez entrer un taux d'intérêt annuel valide.");
+                return;
+            }
+            if (isNaN(duree) || duree <= 0) {
+                alert("Veuillez entrer une durée valide en années.");
+                return;
+            }
+
+            const r = (tauxAnnuel / 100) / 12;
+            const n = duree * 12;
+
+            const M = montant * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+
+            document.getElementById('resultat').textContent =
+                "Paiement mensuel : " + M.toFixed(2) + " FCFA";
+        }
+    </script>
+
+
+</body></html>

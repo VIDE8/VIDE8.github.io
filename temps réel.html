@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heure en temps réel</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: rgb(103, 199, 199);
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', sans-serif;
+        }
+
+        input#heureInput {
+            font-size: 4em;
+            padding: 30px;
+            text-align: center;
+            border: 7px solid #2dbeeb;
+            border-radius: 7px;
+            width: 300px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <input type="text" id="heureInput" readonly>
+
+    <script>
+        function formaterNombre(nombre) {
+            return nombre < 10 ? '0' + nombre : nombre;
+        }
+
+        function actualiserHeure() {
+            const maintenant = new Date();
+            const heures = formaterNombre(maintenant.getHours());
+            const minutes = formaterNombre(maintenant.getMinutes());
+            const secondes = formaterNombre(maintenant.getSeconds());
+
+            const heureFormattee = `${heures}:${minutes}:${secondes}`;
+
+            document.getElementById('heureInput').value = heureFormattee;
+
+            setTimeout(actualiserHeure, 1000);
+        }
+
+        actualiserHeure();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Activité 5 / Exercice 4 </title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            margin-bottom: 20px;
+        }
+
+        button {
+            margin-top: 10px;
+            margin-right: 5px;
+        }
+
+        #output {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Manipulation de tableau de nombres</h1>
+
+    <div class="container">
+        <p>Tableau initial : <span id="initialArray">[3, 1, 4, 1, 5, 9, 2, 6]</span></p>
+        <button onclick="addElement()">Ajouter un nombre (ex: 7) à la fin</button><br>
+
+        <button onclick="removeElement(4)">Supprimer l'élément à l'index 4</button><br>
+
+        <button onclick="sortArray()">Trier le tableau et afficher</button><br>
+    </div>
+
+    <div class="container">
+        <h2 id="RESULTATS" style="text-align: center;color: blue;text-decoration:underline;">RESULTATS :</h2>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        let numbers = [3, 1, 4, 1, 5, 9, 2, 6];
+
+        function updateOutput(message) {
+            document.getElementById('output').innerHTML = message + "<br>État actuel du tableau : <code>" + JSON.stringify(numbers) + "</code>";
+        }
+
+        function addElement() {
+            const newValue = 7;
+            numbers.push(newValue);
+            updateOutput("Élément " + newValue + " ajouté à la fin.");
+        }
+
+        function removeElement(index) {
+            if (index >= 0 && index < numbers.length) {
+                const removedValue = numbers.splice(index, 1);
+                updateOutput("Élément " + removedValue + " supprimé à l'index " + index + ".");
+            } else {
+                updateOutput("Index invalide pour la suppression.");
+            }
+        }
+
+        function sortArray() {
+            numbers.sort(function (a, b) {
+                return a - b;
+            });
+            updateOutput("Le tableau a été trié dans l'ordre croissant.");
+        }
+
+        window.onload = function () {
+            updateOutput("Prêt.");
+        };
+    </script>
+</body>
+
+</html>

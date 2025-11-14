@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 3</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            font-weight: bold;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #f2f2f3;
+            background-color: green;
+            font-weight: bold;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Saisie et traitement de date</h2>
+
+    <form id="dateForm">
+        <label for="dateInput">Saisissez une date (JJ-MM-AAAA) :</label>
+        <input type="text" id="dateInput" name="dateInput" pattern="\d{2}-\d{2}-\d{4}" placeholder="JJ-MM-AAAA"
+            required>
+        <button type="button" onclick="processDate()">Traiter la date</button>
+    </form>
+
+    <div class="result">
+        <h3 id="RESULTATS" style="text-decoration: underline;text-align:center;color: rgb(233, 15, 124);">RESULTATS :
+        </h3>
+        <p id="dayOutput">Jour :</p>
+        <p id="monthOutput">Mois :</p>
+        <p id="yearOutput">Année :</p>
+        <p id="differenceOutput">Différence en jours avec aujourd'hui :</p>
+    </div>
+
+    <script>
+        function processDate() {
+            const dateString = document.getElementById('dateInput').value;
+            const pattern = /^\d{2}-\d{2}-\d{4}$/;
+            if (!pattern.test(dateString)) {
+                alert("Veuillez saisir la date au format JJ-MM-AAAA.");
+                return;
+            }
+
+            const parts = dateString.split('-');
+            const day = parseInt(parts[0], 10);
+            const month = parseInt(parts[1], 10) - 1;
+            const year = parseInt(parts[2], 10);
+
+            const inputDate = new Date(year, month, day);
+
+            if (isNaN(inputDate.getTime())) {
+                alert("Date invalide. Veuillez vérifier les valeurs saisies.");
+                return;
+            }
+
+            document.getElementById('dayOutput').textContent = "Jour : " + inputDate.getDate();
+            document.getElementById('monthOutput').textContent = "Mois : " + (inputDate.getMonth() + 1);
+            document.getElementById('yearOutput').textContent = "Année : " + inputDate.getFullYear();
+
+            const today = new Date();
+            const inputDateMidnight = new Date(inputDate.getFullYear(), inputDate.getMonth(), inputDate.getDate());
+            const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+            const differenceInTime = todayMidnight.getTime() - inputDateMidnight.getTime();
+            const differenceInDays = Math.floor(differenceInTime / (1000 * 60 * 60 * 24));
+
+            document.getElementById('differenceOutput').textContent = "Différence en jours avec aujourd'hui : " + differenceInDays + " jour(s)";
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activite 5 / Exercice 1 </title>
+    <style>
+        label {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <form name="form" action="">
+        <label for="chaine">SAISIR UNE CHAINE</label>
+        <input type="text" oninput="calculdelongueur()" ; name="chaine">
+    </form>
+    <p id="longueur"></p>
+    <script>
+        function calculdelongueur() {
+            let textsaisi = document.form.chaine.value;
+            let longueur = textsaisi.length;
+            document.getElementById("longueur").innerText = "La longuer de la chaine est :" + longueur;
+        }
+    </script>
+</body>
+
+</html>
